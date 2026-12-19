@@ -1,0 +1,19 @@
+# MonkeyGuard v2 -- Raspberry Pi 5 runtime dependencies.
+#
+# Target: Raspberry Pi OS Bookworm, 64-bit (aarch64).
+# Install inside the venv created in docs/PI_BRINGUP.md:
+#
+#   source .venv/bin/activate
+#   pip install -r requirements-pi.txt
+#
+# NOTE: ultralytics pulls a CPU-only aarch64 PyTorch wheel. It is used to load
+# the model via the Ultralytics API even for the NCNN backend (see
+# monkeyguard/detector.py). A later optimization is a torch-free NcnnDetector
+# using the ncnn python package directly; fine to skip for first bring-up.
+ultralytics
+gpiozero
+
+# TLS-intercepting networks only: if pip fails certificate verification
+# (corporate/MITM proxy, as on the dev machine), add to the install line:
+#   --use-feature=truststore
+# A normal Pi on a home network does not need this.

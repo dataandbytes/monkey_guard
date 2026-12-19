@@ -1,0 +1,16 @@
+# Simulation (synthetic source + stub detector) needs NONE of these -- it runs
+# on the Python standard library alone:
+#     python pi_detector.py --duration 22
+#
+# The packages below are for real capture, real detection, and Pi GPIO.
+
+# --- real camera / video input ---
+opencv-python>=4.7.0
+numpy>=1.24.0
+
+# --- real detection (Phase 2+). Heavy (pulls torch); install on the builder's
+#     machine for training/export. On the Pi 5, prefer the NCNN export path. ---
+ultralytics>=8.0.0
+
+# --- Raspberry Pi GPIO for the LED (Pi only; safely absent elsewhere) ---
+gpiozero>=2.0 ; platform_system == "Linux"

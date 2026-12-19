@@ -1,0 +1,22 @@
+MonkeyGuard sound library -- credits and licenses
+=================================================
+
+Layout:
+  sounds/mild/    quieter / novel first-response clips
+  sounds/strong/  louder escalation clips
+
+Rules (per PRD FR-L5 / FR-L6):
+  - Ship ONLY CC0 / royalty-free clips cleared for redistribution.
+  - Record every clip's source, author, and license below.
+  - No copyrighted audio.
+
+Format: short WAV/MP3/OGG, 1-4 seconds, normalized loudness.
+When this folder is empty, the deterrent falls back to virtual clip names so the
+anti-habituation logic can be exercised in simulation.
+
+Suggested CC0 sources: freesound.org (CC0 filter), pixabay.com/sound-effects.
+
+--- clips ---
+# filename                | source URL                 | author        | license
+# mild/dog_bark.wav       | https://freesound.org/...  | <author>      | CC0
+# strong/air_horn.wav     | https://freesound.org/...  | <author>      | CC0

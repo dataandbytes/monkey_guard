@@ -1,0 +1,34 @@
+{
+    "source": "camera",
+    "camera_id": 0,
+    "frame_width": 640,
+    "frame_height": 480,
+
+    "model_backend": "ncnn",
+    "model_path": "models/monkey_ncnn_model",
+    "infer_size": 320,
+    "infer_every": 1,
+    "target_classes": ["monkey"],
+    "confidence_threshold": 0.5,
+
+    "temporal_window": 5,
+    "temporal_required": 3,
+    "cooldown_sec": 3.0,
+    "escalate_after_sec": 6.0,
+    "clear_after_sec": 2.0,
+
+    "sounds_dir": "sounds",
+    "volume_min": 0.6,
+    "volume_max": 1.0,
+    "led_enabled": true,
+    "led_pin": 17,
+
+    "person_safety": "soften",
+
+    "capture_frames": true,
+    "capture_dir": "captures",
+    "capture_max_files": 2000,
+
+    "log_file": "logs/monkeyguard.log",
+    "dry_run": false
+}

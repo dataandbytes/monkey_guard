@@ -1,0 +1,11 @@
+# MonkeyGuard training dataset (Nepal target species: rhesus macaque + langur).
+# Single class -- the deterrent does not discriminate species.
+# Source: Roboflow Universe "monkey-detection-ja3rk" v2 (CC BY 4.0). See DATA_SOURCES.md.
+
+path: D:/python_projects/monkey_guard/dataset
+train: train/images
+val: valid/images
+test: test/images
+
+nc: 1
+names: ['monkey']

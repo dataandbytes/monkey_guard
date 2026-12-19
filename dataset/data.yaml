@@ -1,0 +1,13 @@
+train: ../train/images
+val: ../valid/images
+test: ../test/images
+
+nc: 1
+names: ['Monkey']
+
+roboflow:
+  workspace: varun-czscb
+  project: monkey-detection-ja3rk
+  version: 2
+  license: CC BY 4.0
+  url: https://universe.roboflow.com/varun-czscb/monkey-detection-ja3rk/dataset/2

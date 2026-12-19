@@ -1,0 +1,10 @@
+{
+    "source": "synthetic",
+    "model_backend": "stub",
+    "dry_run": true,
+    "cooldown_sec": 3.0,
+    "escalate_after_sec": 6.0,
+    "capture_frames": true,
+    "capture_dir": "captures_sim",
+    "log_file": "logs/monkeyguard.sim.log"
+}

@@ -1,0 +1,21 @@
+{
+    "camera_id": 0,
+    "frame_width": 640,
+    "frame_height": 480,
+    "model_path": "yolov8n.pt",
+    "confidence_threshold": 0.55,
+    "temporal_window": 5,
+    "temporal_required": 3,
+    "target_class": "monkey",
+    "serial_port": "/dev/ttyACM0",
+    "serial_baud": 115200,
+    "cooldown_sec": 3.0,
+    "burst_duration_sec": 1.5,
+    "servo_pan_min": 0,
+    "servo_pan_max": 180,
+    "servo_tilt_min": 30,
+    "servo_tilt_max": 150,
+    "cannon_home_pan": 90,
+    "cannon_home_tilt": 90,
+    "show_preview": false
+}

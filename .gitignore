@@ -1,0 +1,37 @@
+# --- Python ---
+__pycache__/
+*.py[cod]
+*.egg-info/
+.pytest_cache/
+
+# --- virtual environments ---
+.venv/
+venv/
+env/
+
+# --- secrets / local settings ---
+.env
+*.env
+.vscode/
+.idea/
+
+# --- training data (download from Roboflow; see train/DATA_SOURCES.md) ---
+dataset/train/
+dataset/valid/
+dataset/test/
+
+# --- base weights (auto-downloaded by Ultralytics) and training runs ---
+*.pt
+runs/
+
+# --- build output (scripts/bundle_for_pi.sh) ---
+dist/
+
+# --- runtime output from the device ---
+logs/
+captures/
+captures_sim/
+
+# --- OS junk ---
+.DS_Store
+Thumbs.db
