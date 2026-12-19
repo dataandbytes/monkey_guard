@@ -599,8 +599,9 @@ More in [docs/PI_BRINGUP.md §8](docs/PI_BRINGUP.md).
 ## Credits and licenses
 
 - **Training data:** *Monkey detection* v2 by Roboflow user `varun-czscb`, [Roboflow Universe](https://universe.roboflow.com/varun-czscb/monkey-detection-ja3rk/dataset/2), **CC BY 4.0**. Attribution is required wherever the model or device documentation is distributed. See [train/DATA_SOURCES.md](train/DATA_SOURCES.md).
-- **Detector framework:** [Ultralytics YOLO](https://github.com/ultralytics/ultralytics), licensed under **AGPL-3.0** (an enterprise license is also offered). The exported model's `metadata.yaml` carries that license, which is why this project uses AGPL-3.0 too.
+- **Detector framework:** [Ultralytics YOLO](https://github.com/ultralytics/ultralytics), licensed under **AGPL-3.0**. The exported model's `metadata.yaml` carries that license, which is why this project uses AGPL-3.0 too.
 - **Sounds:** CC0 / royalty-free only; sources listed in [sounds/CREDITS.txt](sounds/CREDITS.txt).
+
 **Author:** [dataandbytes](https://github.com/dataandbytes)
 
 ---
@@ -609,9 +610,9 @@ More in [docs/PI_BRINGUP.md §8](docs/PI_BRINGUP.md).
 
 Copyright (C) 2026 dataandbytes
 
-MonkeyGuard is free software licensed under the **GNU Affero General Public License v3.0 (AGPL-3.0)**. The full text is in [LICENSE](LICENSE).
+MonkeyGuard is a personal, non-commercial project, shared as free software under the **GNU Affero General Public License v3.0 (AGPL-3.0)**. The full text is in [LICENSE](LICENSE).
 
-In short, you may use, study, modify and share this project, including commercially, as long as:
+In short, you may use, study, modify and share this project as long as:
 
 - anyone you give the software or a device running it to also gets the **complete corresponding source code**, including your changes, under AGPL-3.0;
 - if you run a modified version that people use **over a network**, you offer them its source as well;
