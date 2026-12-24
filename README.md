@@ -9,7 +9,6 @@ No cloud. No subscription. No water, servos or Arduino. Mount it, point the came
 ![Platform](https://img.shields.io/badge/platform-Raspberry%20Pi%205-c51a4a)
 ![Model](https://img.shields.io/badge/model-YOLOv8n%20%E2%86%92%20NCNN-purple)
 ![Offline](https://img.shields.io/badge/runs-100%25%20offline-green)
-![Tests](https://img.shields.io/badge/tests-12%2F12%20passing-brightgreen)
 ![Status](https://img.shields.io/badge/status-Phase%202%20done%20%C2%B7%20Pi%20bring--up%20next-orange)
 [![License: AGPL-3.0](https://img.shields.io/badge/license-AGPL--3.0-blue)](LICENSE)
 
