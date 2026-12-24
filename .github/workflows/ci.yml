@@ -1,0 +1,65 @@
+name: ci
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  lint:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      - run: pip install ruff
+      # Only real errors: syntax mistakes and names that don't exist.
+      - run: ruff check --select E9,F63,F7,F82 --exclude v1_archive .
+
+  test:
+    runs-on: ${{ matrix.os }}
+    strategy:
+      fail-fast: false
+      matrix:
+        # ubuntu-24.04-arm uses the same kind of chip (ARM64) as the Raspberry Pi 5.
+        os: [ubuntu-latest, ubuntu-24.04-arm]
+        # 3.11 = Raspberry Pi OS Bookworm, 3.13 = Raspberry Pi OS Trixie.
+        python-version: ["3.11", "3.13"]
+    defaults:
+      run:
+        shell: bash
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: ${{ matrix.python-version }}
+
+      - name: Unit tests
+        run: python -m unittest discover -s tests -v
+
+      - name: Deployment config and model are in place
+        run: |
+          python -c "from monkeyguard.config import load_config; load_config('config.json')"
+          test -f models/monkey_ncnn_model/model.ncnn.bin
+          test -f models/monkey_ncnn_model/model.ncnn.param
+          test -f models/monkey_ncnn_model/metadata.yaml
+
+      - name: Simulation behaves as designed
+        run: |
+          python pi_detector.py --config config.sim.json --duration 22 2>&1 | tee sim.log
+          grep -q "DETER level=0" sim.log   # a passing monkey gets a mild sound
+          grep -q "DETER level=1" sim.log   # a monkey that stays gets the strong sound
+          grep -q "softened" sim.log        # a person nearby keeps it mild
+          grep -q "CLEAR" sim.log           # the LED turns off once it leaves
+
+      - name: Keep the simulation log
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: sim-log-${{ matrix.os }}-py${{ matrix.python-version }}
+          path: sim.log
