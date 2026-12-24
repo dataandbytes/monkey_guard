@@ -1,3 +1,4 @@
+[![ci](https://github.com/dataandbytes/monkey_guard/actions/workflows/ci.yml/badge.svg)](https://github.com/dataandbytes/monkey_guard/actions/workflows/ci.yml)
 # 🐒 MonkeyGuard v2
 
 **Low-cost, fully offline Raspberry Pi device that spots monkeys with a YOLO vision model and drives them away with unpredictable sound and light.**
